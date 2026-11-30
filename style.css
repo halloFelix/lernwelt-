@@ -270,17 +270,42 @@ svg { display: block; }
   background: var(--cream-2);
   box-shadow: inset 0 0 0 2px var(--sand);
 }
-.shelf::before, .shelf::after {
-  content: "";
+.shelf-board {
   position: absolute;
-  left: 4%;
-  right: 4%;
+  left: 3%;
+  right: 3%;
   height: 10px;
   border-radius: 5px;
   background: #CDB592;
 }
-.shelf::before { top: 47%; }
-.shelf::after { top: 93%; }
+.list-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 2px var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: transform .3s var(--ease), opacity .6s ease;
+}
+.list-btn svg { width: 70px; height: 70px; }
+.list-btn:active { transform: scale(.95); }
+.list-btn.gone { opacity: 0; pointer-events: none; }
+.list-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(245, 239, 228, .94);
+  border-radius: 30px;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.list-overlay.show { opacity: 1; }
 .cart { position: absolute; }
 .cart svg { width: 100%; height: 100%; }
 .cart.full { animation: settle 1.8s ease-out; }

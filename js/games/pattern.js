@@ -10,11 +10,11 @@
 
   // unit = Grundmuster (Indizes in die Zeichenliste), kinds = wie sich die Zeichen unterscheiden
   const LEVELS = {
-    1: { units: [[0, 1]], kind: 'color', opts: 2 },
-    2: { units: [[0, 1]], kind: 'both', opts: 3 },
-    3: { units: [[0, 0, 1], [0, 1, 1]], kind: 'both', opts: 3 },
-    4: { units: [[0, 1, 2]], kind: 'both', opts: 3 },
-    5: { units: [[0, 0, 1, 1], [0, 1, 0, 2], [0, 1, 2]], kind: 'shape', opts: 4 },
+    1: { units: [[0, 1]], kind: 'both', opts: 3 },
+    2: { units: [[0, 0, 1], [0, 1, 1]], kind: 'both', opts: 3 },
+    3: { units: [[0, 1, 2], [0, 0, 1, 1]], kind: 'both', opts: 3 },
+    4: { units: [[0, 1, 2], [0, 1, 0, 2], [0, 0, 1, 1]], kind: 'shape', opts: 4 },
+    5: { units: [[0, 1, 2, 3], [0, 1, 1, 2], [0, 0, 1, 2, 2]], kind: 'shape', opts: 4 },
   };
 
   function makeTokens(kind, n) {
@@ -33,7 +33,7 @@
     const unit = pick(cfg.units);
     const kinds = Math.max(...unit) + 1;
     const tokens = makeTokens(cfg.kind, Math.max(kinds, cfg.opts));
-    const len = Math.min(8, Math.max(5, unit.length * 2 + 1));
+    const len = Math.min(10, Math.max(5, unit.length * 2 + 1));
     const seq = Array.from({ length: len + 1 }, (_, i) => tokens[unit[i % unit.length]]);
     const answer = seq[len];
     const shown = seq.slice(0, len);

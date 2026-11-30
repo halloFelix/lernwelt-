@@ -34,11 +34,11 @@
     <rect x="4" y="32" width="92" height="18" rx="8" fill="${col.c}"/>`);
 
   const LEVELS = {
-    1: { colors: 2, items: 4 },
-    2: { colors: 2, items: 6 },
-    3: { colors: 3, items: 6 },
-    4: { colors: 3, items: 8 },
-    5: { colors: 4, items: 8 },
+    1: { colors: 3, items: 6 },
+    2: { colors: 3, items: 8 },
+    3: { colors: 4, items: 8 },
+    4: { colors: 4, items: 10 },
+    5: { colors: 4, items: 12 },
   };
 
   function round(ctx) {

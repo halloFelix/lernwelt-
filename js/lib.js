@@ -125,6 +125,26 @@
     <path d="M50 7 C 77 25 81 60 50 93 C 19 60 23 25 50 7 Z" fill="${C.sage}"/>
     <path d="M50 22 V86 M50 44 L38 34 M50 44 L62 34 M50 62 L36 52 M50 62 L64 52" stroke="#7A8C72" stroke-width="3" stroke-linecap="round" fill="none"/>`);
 
+  def('erdbeere', 'Erdbeere', 'die', `
+    <path d="M50 92 C 26 74 16 54 20 40 C 24 28 38 26 50 32 C 62 26 76 28 80 40 C 84 54 74 74 50 92 Z" fill="${C.terra}"/>
+    <g fill="${C.ochre}"><ellipse cx="38" cy="48" rx="2" ry="3"/><ellipse cx="54" cy="46" rx="2" ry="3"/><ellipse cx="66" cy="54" rx="2" ry="3"/><ellipse cx="44" cy="62" rx="2" ry="3"/><ellipse cx="58" cy="68" rx="2" ry="3"/><ellipse cx="34" cy="60" rx="2" ry="3"/></g>
+    <path d="M30 32 L38 18 L50 28 L62 18 L70 32 C 60 38 40 38 30 32 Z" fill="${C.sage}"/>`);
+  def('paprika', 'Paprika', 'die', `
+    <path d="M24 42 C 24 30 36 28 42 34 C 46 30 54 30 58 34 C 64 28 76 30 76 42 C 76 64 72 88 60 90 C 54 91 52 88 50 88 C 48 88 46 91 40 90 C 28 88 24 64 24 42 Z" fill="${C.sage}"/>
+    <path d="M50 32 C 50 22 54 16 60 12" stroke="#7A8C72" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  def('saft', 'Saft', 'der', `
+    <path d="M58 24 L64 6 H72" stroke="${C.grey}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="28" y="24" width="44" height="68" rx="5" fill="${C.ochre}"/>
+    <circle cx="50" cy="58" r="12" fill="#CF8A5A"/><path d="M50 46 C 52 42 56 40 60 41" stroke="${C.sage}" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  def('honig', 'Honig', 'der', `
+    <rect x="24" y="32" width="52" height="58" rx="12" fill="#D9A94E"/>
+    <rect x="28" y="18" width="44" height="16" rx="5" fill="${BROWN}"/>
+    <rect x="34" y="50" width="32" height="22" rx="5" fill="${W}" opacity=".8"/>`);
+  def('kuchen', 'Kuchen', 'der', `
+    <path d="M10 76 L90 46 V82 H10 Z" fill="#E9D3A8" stroke="#E9D3A8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M10 76 L90 46 V58 L10 84 Z" fill="${C.rose}" opacity=".9"/>
+    <circle cx="74" cy="44" r="7" fill="${C.terra}"/>`);
+
   App.pics = P;
   App.pic = id => svg(P[id].d);
   App.cap = s => s.charAt(0).toUpperCase() + s.slice(1);

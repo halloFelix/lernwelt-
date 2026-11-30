@@ -26,7 +26,7 @@ const App = (() => {
   const impl = {};
 
   const MAX_LEVEL = 5;
-  const UP_AFTER = 4;          // so viele fehlerfreie Runden in Folge → etwas schwerer
+  const UP_AFTER = 3;          // so viele fehlerfreie Runden in Folge → etwas schwerer
   const DOWN_AFTER = 2;        // so viele mühsame Runden → etwas leichter
   const GRACE_MS = 5 * 60000;  // laufende Aufgabe darf noch beendet werden – spätestens nach 5 Min. Pause
   const NEW_SESSION_MS = 30 * 60000; // 30 Min. nicht benutzt → neue Spielzeit

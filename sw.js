@@ -1,5 +1,5 @@
 /* Offline-Cache. Bei jeder Änderung an der App die Versionsnummer erhöhen. */
-const CACHE = 'lernwelt-v2';
+const CACHE = 'lernwelt-v3';
 const FILES = [
   './',
   'index.html',

@@ -6,9 +6,9 @@ Ruhige, reizarme Lern-App für das iPad (Querformat). Funktioniert offline, ohne
 - **Formen & Farben:** Formen einsetzen · Nach Farben sortieren
 - **Zahlen & Mengen:** Zählen · Wo sind mehr?
 - **Buchstaben & Laute:** Anlaute erkennen · Buchstaben nachfahren
-- **Gedächtnis & Logik:** Memory · Muster fortsetzen · Einkaufen (Einkaufsliste merken, dann die richtigen Dinge vom Regal in den Wagen ziehen)
+- **Gedächtnis & Logik:** Memory · Muster fortsetzen · Einkaufen (Einkaufsliste mit 3–6 Dingen merken, dann die richtigen Dinge aus einem vollen Regal in den Wagen ziehen; der Zettel unten rechts zeigt die Liste nochmal)
 
-Jedes Spiel hat 5 Stufen und passt sich automatisch an.
+Jedes Spiel hat 5 Stufen und passt sich automatisch an: Nach 3 fehlerfreien Runden in Folge geht es eine Stufe höher, bei Mühe wieder eine tiefer.
 
 ## Online stellen (GitHub Pages, kostenlos)
 1. Auf github.com ein Konto anlegen und ein neues, öffentliches Repository erstellen, z. B. `lernwelt`.

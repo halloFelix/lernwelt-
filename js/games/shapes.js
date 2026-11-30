@@ -32,11 +32,11 @@
 
   // Stufen: Anzahl Formen und welche Formen vorkommen dürfen
   const LEVELS = {
-    1: { n: 2, pool: ['circle', 'square', 'triangle'] },
-    2: { n: 3, pool: ['circle', 'square', 'triangle', 'star', 'heart'] },
-    3: { n: 3, pool: ['circle', 'square', 'triangle', 'star', 'heart', 'semi', 'diamond'] },
-    4: { n: 4, pool: Object.keys(SHAPES) },
-    5: { n: 5, pool: Object.keys(SHAPES), similar: true },
+    1: { n: 3, pool: ['circle', 'square', 'triangle', 'star', 'heart'] },
+    2: { n: 4, pool: ['circle', 'square', 'triangle', 'star', 'heart', 'semi', 'diamond'] },
+    3: { n: 4, pool: Object.keys(SHAPES) },
+    4: { n: 5, pool: Object.keys(SHAPES), similar: true },
+    5: { n: 6, pool: Object.keys(SHAPES), similar: true },
   };
   const SIMILAR = [['circle', 'oval'], ['square', 'rect'], ['square', 'diamond'], ['circle', 'hexagon'], ['circle', 'semi']];
   const PIECE_COLORS = [C.terra, C.sage, C.ochre, C.stone, C.rose];

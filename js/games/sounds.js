@@ -27,11 +27,11 @@
   const SAY = { A: 'A', B: 'B', F: 'F', H: 'H', K: 'K', L: 'L', M: 'M', N: 'N', P: 'P', R: 'R', S: 'S', T: 'T', W: 'W', Z: 'Z' };
 
   const LEVELS = {
-    1: { opts: 2, letters: EASY },
-    2: { opts: 3, letters: EASY },
-    3: { opts: 3, letters: Object.keys(WORDS) },
-    4: { opts: 4, letters: Object.keys(WORDS) },
-    5: { opts: 4, letters: Object.keys(WORDS), similar: true },
+    1: { opts: 3, letters: EASY },
+    2: { opts: 3, letters: Object.keys(WORDS) },
+    3: { opts: 4, letters: Object.keys(WORDS) },
+    4: { opts: 4, letters: Object.keys(WORDS), similar: true },
+    5: { opts: 5, letters: Object.keys(WORDS), similar: true, listenOnly: true },  // nur hören, Buchstabe nicht sichtbar
   };
   const SIMILAR = { M: 'N', N: 'M', B: 'P', P: 'B', K: 'T', T: 'K', F: 'W', W: 'F' };
 
@@ -76,9 +76,9 @@
     function layout() {
       const { w, h: bh } = ctx.size();
       const fs = Math.min(bh * 0.3, 200);
-      big.style.cssText = `left:0;right:0;top:${bh * 0.02}px;font-size:${fs}px`;
+      big.style.cssText = `left:0;right:0;top:${bh * 0.02}px;font-size:${fs}px` + (cfg.listenOnly ? ';visibility:hidden' : '');
       const k = cards.length;
-      const c = Math.max(120, Math.min(bh * 0.4, w / k * 0.8, 230));
+      const c = Math.max(120, Math.min(bh * 0.4, w / k * 0.82, 230));
       const gap = c * 0.2;
       const total = k * c + (k - 1) * gap;
       cards.forEach((card, i) => {

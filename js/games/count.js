@@ -5,8 +5,8 @@
   const { shuffle, pick, rand, h, svg } = App.util;
   const C = App.colors;
 
-  const WORDS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
-  const CAP = ['Null', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn'];
+  const WORDS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+  const CAP = ['Null', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'];
 
   const THINGS = [
     { pl: 'Äpfel', one: 'Ein Apfel', d: `
@@ -35,11 +35,11 @@
 
   // Stufen: Zahlenbereich, Anzahl Antworten, Punkte auf Karten, Anordnung
   const LEVELS = {
-    1: { min: 1, max: 3,  opts: 2, dots: true,  scatter: false },
-    2: { min: 1, max: 5,  opts: 3, dots: true,  scatter: false },
-    3: { min: 2, max: 6,  opts: 3, dots: false, scatter: false },
-    4: { min: 3, max: 8,  opts: 3, dots: false, scatter: false },
-    5: { min: 4, max: 10, opts: 4, dots: false, scatter: true },
+    1: { min: 1, max: 5,  opts: 3, dots: true,  scatter: false },
+    2: { min: 2, max: 7,  opts: 3, dots: false, scatter: false },
+    3: { min: 3, max: 9,  opts: 4, dots: false, scatter: false },
+    4: { min: 4, max: 10, opts: 4, dots: false, scatter: true },
+    5: { min: 5, max: 12, opts: 4, dots: false, scatter: true },
   };
 
   let lastN = 0, lastThing = null;

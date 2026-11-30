@@ -45,11 +45,11 @@
     G: [arc(54, 50, 32, 38, -40, -320).concat([[78, 56], [58, 56]])],
   };
   const LEVELS = {
-    1: ['I', 'L', 'T', 'H'],
-    2: ['E', 'F', 'A', 'V', 'X', 'L', 'T'],
-    3: ['M', 'N', 'W', 'K', 'Z', 'O'],
-    4: ['C', 'U', 'J', 'D', 'P', 'O', 'M'],
-    5: ['B', 'R', 'S', 'G', 'D', 'P', 'K'],
+    1: ['I', 'L', 'T', 'H', 'E', 'F'],
+    2: ['A', 'V', 'X', 'M', 'N', 'W', 'K', 'Z'],
+    3: ['O', 'C', 'U', 'J', 'D', 'P', 'M', 'W'],
+    4: ['B', 'R', 'S', 'G', 'D', 'P', 'K'],
+    5: Object.keys(L),
   };
   // Ein Bild zum Buchstaben, wenn vorhanden („M wie Mond")
   const WIE = { A: 'Apfel', B: 'Ball', F: 'Fisch', H: 'Haus', K: 'Krone', L: 'Leiter', M: 'Mond', N: 'Nuss', P: 'Pilz', R: 'Rakete', S: 'Sonne', T: 'Tasse', W: 'Wolke', Z: 'Zitrone', E: 'Ente', O: 'Oma', U: 'Uhr', D: 'Dach', G: 'Gurke' };

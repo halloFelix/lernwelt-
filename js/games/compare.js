@@ -12,17 +12,17 @@
 
   // a/b = Bereich der Mengen, diff = Mindestabstand, fewer = manchmal „Wo sind weniger?", trick = kleinere Menge größer gezeichnet
   const LEVELS = {
-    1: { min: 1, max: 5,  diff: 3, fewer: false, trick: false },
-    2: { min: 1, max: 6,  diff: 2, fewer: false, trick: false },
-    3: { min: 2, max: 7,  diff: 1, fewer: true,  trick: false },
-    4: { min: 2, max: 8,  diff: 1, fewer: true,  trick: true },
-    5: { min: 3, max: 10, diff: 1, fewer: true,  trick: true },
+    1: { min: 1, max: 6,  diff: 2, fewer: false, trick: false },
+    2: { min: 2, max: 8,  diff: 1, fewer: true,  trick: false },
+    3: { min: 2, max: 9,  diff: 1, fewer: true,  trick: true },
+    4: { min: 3, max: 10, diff: 1, fewer: true,  trick: true },
+    5: { min: 5, max: 12, diff: 1, fewer: true,  trick: true },
   };
 
   let lastThing = null;
 
   function grid(n) {
-    const cols = n <= 3 ? n : n <= 4 ? 2 : n <= 6 ? 3 : n <= 9 ? 3 : 4;
+    const cols = n <= 3 ? n : n <= 4 ? 2 : n <= 9 ? 3 : 4;
     return { cols, rows: Math.ceil(n / cols) };
   }
 
@@ -45,7 +45,7 @@
           done = true;
           sides.forEach(s => s.el.classList.remove('hint'));
           el.classList.add('right');
-          ctx.say(`${ctx.praise()} ${App.cap(['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n])}${n === 1 ? '' : ' ' + thing.pl}.`);
+          ctx.say(`${ctx.praise()} ${App.cap(['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'][n])}${n === 1 ? '' : ' ' + thing.pl}.`);
           ctx.complete(errors, 2);
         } else {
           errors++;

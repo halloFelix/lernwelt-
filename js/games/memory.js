@@ -6,8 +6,8 @@
   const C = App.colors;
 
   const POOL = ['apfel', 'ball', 'mond', 'sonne', 'fisch', 'haus', 'herz', 'baum', 'auto', 'tasse', 'krone', 'pilz', 'wolke', 'birne', 'hut', 'rakete'];
-  const LEVELS = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6 };   // Anzahl Paare
-  const LAYOUT = { 2: [2, 2], 3: [3, 2], 4: [4, 2], 5: [5, 2], 6: [4, 3] };
+  const LEVELS = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 8 };   // Anzahl Paare
+  const LAYOUT = { 2: [2, 2], 3: [3, 2], 4: [4, 2], 5: [5, 2], 6: [4, 3], 8: [4, 4] };
 
   function round(ctx) {
     const pairs = LEVELS[ctx.level] || 2;
