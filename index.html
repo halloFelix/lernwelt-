@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lernwelt">
+<meta name="theme-color" content="#F5EFE4">
+<meta name="format-detection" content="telephone=no">
+<title>Ruhige Lernwelt</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Startbildschirm -->
+  <section id="screen-home" class="screen">
+    <div id="tiles" class="tiles"></div>
+  </section>
+
+  <!-- Spiel -->
+  <section id="screen-game" class="screen">
+    <header class="bar">
+      <button id="btn-home" class="round-btn" aria-label="Zurück zum Start">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 48 L50 20 L82 48" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 44 V80 H72 V44" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M44 80 V62 H56 V80" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-repeat" class="round-btn" aria-label="Nochmal hören">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 40 H34 L54 22 V78 L34 60 H18 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M66 36 C 72 42 72 58 66 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M76 26 C 88 38 88 62 76 74" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div id="board" class="board"></div>
+  </section>
+
+  <!-- Pause -->
+  <section id="screen-pause" class="screen">
+    <svg class="pause-art" viewBox="0 0 300 300" aria-hidden="true">
+      <defs><clipPath id="pause-clip"><circle cx="150" cy="150" r="140"/></clipPath></defs>
+      <circle cx="150" cy="150" r="140" fill="#EFE7DA"/>
+      <g clip-path="url(#pause-clip)">
+        <circle cx="150" cy="165" r="56" fill="#E3C38C"/>
+        <path d="M0 180 C 60 150 110 165 160 178 C 210 191 250 165 300 158 V300 H0 Z" fill="#B7C2AE"/>
+        <path d="M0 215 C 70 195 130 207 180 218 C 230 229 270 212 300 208 V300 H0 Z" fill="#9DAE94"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- Eltern-Schranke -->
+  <section id="screen-gate" class="screen">
+    <div class="gate-card">
+      <p class="gate-title">Elternbereich</p>
+      <p class="gate-task" id="gate-task"></p>
+      <div class="gate-display" id="gate-display"></div>
+      <div class="keypad" id="keypad"></div>
+      <button class="text-btn" id="gate-cancel">Abbrechen</button>
+    </div>
+  </section>
+
+  <!-- Elternbereich -->
+  <section id="screen-parents" class="screen">
+    <div class="parents scroll" id="parents"></div>
+  </section>
+
+  <!-- Unauffälliger Zugang zum Elternbereich (3 Sekunden gedrückt halten) -->
+  <button id="parent-key" aria-label="Elternbereich (3 Sekunden halten)">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <circle class="pk-dot" cx="40" cy="40" r="9"/>
+      <circle class="pk-ring" cx="40" cy="40" r="26"/>
+    </svg>
+  </button>
+
+  <!-- Hinweis im Hochformat -->
+  <div id="rotate-hint" aria-hidden="true">
+    <svg viewBox="0 0 320 200">
+      <rect x="20" y="40" width="76" height="112" rx="12" fill="none" stroke="#D3C3A8" stroke-width="6"/>
+      <path d="M120 96 H170" stroke="#B9AD9C" stroke-width="6" stroke-linecap="round"/>
+      <path d="M158 84 L172 96 L158 108" fill="none" stroke="#B9AD9C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="196" y="58" width="112" height="76" rx="12" fill="#E4EADF" stroke="#9DAE94" stroke-width="6"/>
+    </svg>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/games/shapes.js"></script>
+<script src="js/games/count.js"></script>
+</body>
+</html>
