@@ -2,6 +2,14 @@
 
 Ruhige, reizarme Lern-App für das iPad (Querformat). Funktioniert offline, ohne Werbung und ohne Tracking.
 
+## Spiele
+- **Formen & Farben:** Formen einsetzen · Nach Farben sortieren
+- **Zahlen & Mengen:** Zählen · Wo sind mehr?
+- **Buchstaben & Laute:** Anlaute erkennen · Buchstaben nachfahren
+- **Gedächtnis & Logik:** Memory · Muster fortsetzen · Einkaufen (Einkaufsliste merken, dann die richtigen Dinge vom Regal in den Wagen ziehen)
+
+Jedes Spiel hat 5 Stufen und passt sich automatisch an.
+
 ## Online stellen (GitHub Pages, kostenlos)
 1. Auf github.com ein Konto anlegen und ein neues, öffentliches Repository erstellen, z. B. `lernwelt`.
 2. „Add file" → „Upload files" wählen und den **Inhalt** dieses Ordners hochladen

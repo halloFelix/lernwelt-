@@ -88,7 +88,6 @@ svg { display: block; }
   gap: calc(var(--tile) * .16);
   --tile: min(19vw, 30vh, 230px);
 }
-.tiles.few { --tile: min(26vw, 42vh, 300px); }
 .tile {
   width: var(--tile);
   height: var(--tile);
@@ -228,6 +227,143 @@ svg { display: block; }
   0%, 100% { box-shadow: inset 0 0 0 2px var(--sand), 0 0 0 rgba(210,174,106,0); }
   50%      { box-shadow: inset 0 0 0 3px var(--ochre), 0 0 24px rgba(210,174,106,.55); }
 }
+
+/* ---------- Bildkarten (Anlaute, Vergleichen) ---------- */
+.card .pic { width: 74%; height: 74%; }
+
+/* ---------- Einkaufen ---------- */
+.note {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: calc(var(--s) * .22);
+  padding: calc(var(--s) * .24);
+  border-radius: 24px;
+  background: #FBF7F0;
+  box-shadow: inset 0 0 0 2px var(--sand), 0 6px 16px rgba(90, 70, 50, .08);
+  transition: opacity .6s ease, transform .6s var(--ease);
+}
+.note.gone { opacity: 0; transform: translate(-50%, -58%); }
+.note.mini { gap: 14px; padding: 10px 16px; border-radius: 18px; }
+.note-item { width: var(--s); height: var(--s); transition: opacity .8s ease; }
+.note-item svg { width: 100%; height: 100%; }
+.note-item.got { opacity: .28; }
+.go-btn {
+  position: absolute;
+  left: 50%;
+  width: 124px;
+  height: 124px;
+  margin: -62px 0 0 -62px;
+  border-radius: 50%;
+  background: var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .5s ease, transform .3s var(--ease);
+}
+.go-btn svg { width: 70px; height: 70px; }
+.go-btn:active { transform: scale(.95); }
+.go-btn.gone { opacity: 0; }
+.shelf {
+  position: absolute;
+  border-radius: 30px;
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 2px var(--sand);
+}
+.shelf::before, .shelf::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 10px;
+  border-radius: 5px;
+  background: #CDB592;
+}
+.shelf::before { top: 47%; }
+.shelf::after { top: 93%; }
+.cart { position: absolute; }
+.cart svg { width: 100%; height: 100%; }
+.cart.full { animation: settle 1.8s ease-out; }
+.piece.in-cart { z-index: 3; }
+
+/* ---------- Farben sortieren ---------- */
+.basket { position: absolute; z-index: 0; }
+.basket.front { z-index: 3; }
+.basket svg { width: 100%; height: 100%; }
+
+/* ---------- Wo sind mehr? ---------- */
+.card.side { padding: 0; }
+
+/* ---------- Anlaute ---------- */
+.big-letter {
+  position: absolute;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--grey-deep);
+}
+
+/* ---------- Buchstaben nachfahren ---------- */
+.trace { position: absolute; touch-action: none; }
+.trace svg { width: 100%; height: 100%; overflow: visible; touch-action: none; }
+.t-base path { fill: none; stroke: var(--sand); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.t-ink path { fill: none; stroke: var(--terra); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; transition: stroke 1.2s ease; }
+.t-start { fill: var(--sage); transition: opacity .6s ease; }
+.trace.done .t-ink path { stroke: var(--sage-deep); }
+.trace.done svg { animation: settle 1.8s ease-out; }
+
+/* ---------- Memory ---------- */
+.mcard { position: absolute; perspective: 900px; touch-action: manipulation; }
+.mcard .in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform .7s var(--ease);
+}
+.mcard.open .in { transform: rotateY(180deg); }
+.mcard .face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mcard .back {
+  background: var(--sand);
+  box-shadow: inset 0 0 0 2px var(--sand-deep);
+}
+.mcard .back::after {
+  content: "";
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--sand-deep);
+}
+.mcard .front {
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 2px var(--sand);
+  transform: rotateY(180deg);
+  transition: box-shadow .8s ease;
+}
+.mcard .pic { width: 74%; height: 74%; }
+.mcard.matched .front { box-shadow: inset 0 0 0 3px var(--sage), 0 0 22px rgba(157,174,148,.45); }
+.mcard.hint .back { animation: shimmerCard 3.2s ease-in-out infinite; }
+
+/* ---------- Muster ---------- */
+.slot {
+  position: absolute;
+  border-radius: 24%;
+  border: 3px dashed var(--sand-deep);
+  transition: opacity .8s ease, border-color .6s ease;
+}
+.slot.filled { border-color: transparent; }
+.slot.hint { animation: shimmerCard 3.2s ease-in-out infinite; }
+.piece.fade { opacity: .25; transition: opacity .8s ease, transform .6s var(--ease); }
 
 /* ---------- Pause ---------- */
 #screen-pause {

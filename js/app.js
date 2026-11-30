@@ -21,6 +21,7 @@ const App = (() => {
     { id: 'letters', area: 'laute',  name: 'Buchstaben nachfahren' },
     { id: 'memory',  area: 'logik',  name: 'Memory' },
     { id: 'pattern', area: 'logik',  name: 'Muster fortsetzen' },
+    { id: 'shopping', area: 'logik', name: 'Einkaufen' },
   ];
   const impl = {};
 
@@ -195,8 +196,11 @@ const App = (() => {
     const tiles = $('tiles');
     tiles.innerHTML = '';
     const list = GAMES.filter(g => impl[g.id] && S.settings.enabled[g.id]);
-    tiles.classList.toggle('few', list.length <= 3);
-    tiles.style.setProperty('--cols', Math.min(4, Math.max(1, list.length <= 4 ? list.length : Math.ceil(list.length / 2))));
+    const cols = Math.max(1, list.length <= 4 ? list.length : Math.ceil(list.length / 2));
+    const rows = Math.ceil(list.length / cols);
+    tiles.style.setProperty('--cols', cols);
+    // Kachelgröße so wählen, dass alles ohne Scrollen auf den Bildschirm passt
+    tiles.style.setProperty('--tile', `min(${(86 / (cols + (cols - 1) * 0.16)).toFixed(2)}vw, ${(rows > 1 ? 36 : 44)}vh, 280px)`);
     if (!list.length) {
       tiles.style.setProperty('--cols', 1);
       tiles.appendChild(h('p', { class: 'empty-note' }, 'Keine Spiele aktiv.<br>Bitte im Elternbereich einschalten.'));
@@ -240,6 +244,7 @@ const App = (() => {
       get alive() { return myRun === run; },
       area: meta.area,
       prompt(text) { prompt = text; return Speech.speak(text); },
+      setPrompt(text) { prompt = text; },
       say: text => Speech.speak(text),
       praise,
       speechDone: () => Speech.last,
