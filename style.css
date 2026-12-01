@@ -75,6 +75,9 @@ svg { display: block; }
   visibility: visible;
   transition: opacity .6s ease, visibility 0s;
 }
+/* Ein ausblendender Bildschirm darf keine Tipper mehr abfangen */
+.screen { pointer-events: none; z-index: 0; }
+.screen.active { pointer-events: auto; z-index: 1; }
 
 /* ---------- Startbildschirm ---------- */
 #screen-home {
@@ -100,7 +103,8 @@ svg { display: block; }
   transition: transform .35s var(--ease), background .35s ease;
 }
 .tile svg { width: 70%; height: 70%; }
-.tile:active { transform: scale(.96); background: var(--sand); }
+.tile:active, .tile.pressed { transform: scale(.96); background: var(--sand); }
+.tile, .round-btn, .card, .mcard, .go-btn, .list-btn { touch-action: none; }
 
 .empty-note {
   color: var(--grey-deep);
@@ -133,7 +137,7 @@ svg { display: block; }
   transition: transform .3s var(--ease), background .3s ease;
 }
 .round-btn svg { width: 48px; height: 48px; }
-.round-btn:active { transform: scale(.94); background: var(--sand); }
+.round-btn:active, .round-btn.pressed { transform: scale(.94); background: var(--sand); }
 .round-btn.hidden { visibility: hidden; }
 
 .board {
@@ -262,7 +266,7 @@ svg { display: block; }
   transition: opacity .5s ease, transform .3s var(--ease);
 }
 .go-btn svg { width: 70px; height: 70px; }
-.go-btn:active { transform: scale(.95); }
+.go-btn:active, .go-btn.pressed { transform: scale(.95); }
 .go-btn.gone { opacity: 0; }
 .shelf {
   position: absolute;
@@ -294,7 +298,7 @@ svg { display: block; }
   transition: transform .3s var(--ease), opacity .6s ease;
 }
 .list-btn svg { width: 70px; height: 70px; }
-.list-btn:active { transform: scale(.95); }
+.list-btn:active, .list-btn.pressed { transform: scale(.95); }
 .list-btn.gone { opacity: 0; pointer-events: none; }
 .list-overlay {
   position: absolute;
@@ -389,6 +393,153 @@ svg { display: block; }
 .slot.filled { border-color: transparent; }
 .slot.hint { animation: shimmerCard 3.2s ease-in-out infinite; }
 .piece.fade { opacity: .25; transition: opacity .8s ease, transform .6s var(--ease); }
+
+/* ---------- Animierte Tiere (Aktion nur nach Klasse „act“, dann wieder Ruhe) ---------- */
+.animal, .scene { width: 100%; height: 100%; display: block; overflow: visible; }
+.animal g, .animal rect, .animal path, .animal ellipse, .animal circle,
+.scene g, .scene rect, .scene path, .scene ellipse, .scene circle { transform-box: fill-box; }
+.animal .a-body, .scene .a-body { transform-origin: 50% 100%; }
+
+.tongue { transform: scaleY(0); transform-origin: 50% 100%; }
+.ani-hund .tongue { transform: none; }
+.drops circle, .bubbles circle { opacity: 0; }
+
+@keyframes hop    { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-18%); } 60% { transform: translateY(-18%) scaleY(1.03); } }
+@keyframes earL   { from { transform: rotate(-4deg); } to { transform: rotate(-22deg); } }
+@keyframes earR   { from { transform: rotate(4deg); } to { transform: rotate(22deg); } }
+@keyframes buzz   { 0% { transform: translate(-14px, 4px); } 50% { transform: translate(10px, -6px); } 100% { transform: translate(-6px, 8px); } }
+@keyframes eaten  { to { opacity: 0; transform: translateY(60px) scale(.2); } }
+@keyframes lick   { 0%, 100% { transform: scaleY(0); } 40%, 60% { transform: scaleY(1); } }
+@keyframes waddle { from { transform: translateX(-7%) rotate(-8deg); } to { transform: translateX(7%) rotate(8deg); } }
+@keyframes flap   { from { transform: rotate(0deg); } to { transform: rotate(28deg); } }
+@keyframes flapR  { from { transform: rotate(0deg); } to { transform: rotate(-28deg); } }
+@keyframes trunk  { from { transform: rotate(0deg); } to { transform: rotate(-10deg); } }
+@keyframes spray  { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(26px, -46px); } }
+@keyframes dance  { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-12deg) translateY(-8%); } 50% { transform: rotate(0) translateY(0); } 75% { transform: rotate(12deg) translateY(-8%); } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+@keyframes bubble { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(34px, -110px) scale(1.3); } }
+@keyframes sway   { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes roll   { from { transform: translateX(0) rotate(0); } to { transform: translateX(260%) rotate(540deg); } }
+@keyframes tilt   { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes wag    { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+
+.ani-hase.act .a-body { animation: hop .7s ease-in-out 5; }
+.ani-hase.act .ear-l { transform-origin: 50% 100%; animation: earL .35s ease-in-out 10 alternate; }
+.ani-hase.act .ear-r { transform-origin: 50% 100%; animation: earR .35s ease-in-out 10 alternate; }
+
+.ani-frosch.act .fly { animation: buzz .45s ease-in-out 6 alternate, eaten .35s ease-in 2.9s forwards; }
+.ani-frosch.act .tongue { animation: lick .6s ease-in-out 2.5s 1; }
+.ani-frosch.act .a-body { animation: hop .6s ease-in-out 3.4s 2; }
+
+.ani-pinguin.act .a-body { animation: waddle .45s ease-in-out 10 alternate; }
+.ani-pinguin.act .wing-l { transform-origin: 50% 10%; animation: flap .45s ease-in-out 10 alternate; }
+.ani-pinguin.act .wing-r { transform-origin: 50% 10%; animation: flapR .45s ease-in-out 10 alternate; }
+
+.ani-elefant.act .trunk { transform-origin: 0% 100%; animation: trunk .5s ease-in-out 8 alternate; }
+.ani-elefant.act .d1 { animation: spray 1s ease-out 4; }
+.ani-elefant.act .d2 { animation: spray 1s ease-out .25s 4; }
+.ani-elefant.act .d3 { animation: spray 1s ease-out .5s 4; }
+.ani-elefant.act .d4 { animation: spray 1s ease-out .75s 4; }
+
+.ani-schwein.act .a-body { animation: dance 1.1s ease-in-out 4; }
+.ani-schwein.act .tail { transform-origin: 0% 50%; animation: spin .5s linear 9; }
+
+.ani-baer.act .a-body { animation: sway .8s ease-in-out 6 alternate; }
+.ani-baer.act .b1 { animation: bubble 2.2s ease-out 2; }
+.ani-baer.act .b2 { animation: bubble 2.2s ease-out .5s 2; }
+.ani-baer.act .b3 { animation: bubble 2.2s ease-out 1s 2; }
+.ani-baer.act .b4 { animation: bubble 2.2s ease-out 1.5s 2; }
+
+.ani-katze.act .yarn { animation: roll 1.3s ease-in-out 4 alternate; }
+.ani-katze.act .head { transform-origin: 50% 90%; animation: tilt .65s ease-in-out 8 alternate; }
+.ani-katze.act .tail { transform-origin: 0% 100%; animation: wag .5s ease-in-out 10 alternate; }
+
+.ani-hund.act .tail { transform-origin: 0% 100%; animation: wag .2s ease-in-out 24 alternate; }
+.ani-hund.act .a-body { animation: hop .55s ease-in-out .6s 4; }
+.ani-hund.act .ear-l { transform-origin: 50% 0%; animation: earR .3s ease-in-out .6s 8 alternate; }
+.ani-hund.act .ear-r { transform-origin: 50% 0%; animation: earL .3s ease-in-out .6s 8 alternate; }
+
+/* ---------- Schatzsuche ---------- */
+.dig { position: absolute; border-radius: 36px; overflow: hidden; }
+.dig-ground {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, #CDB389, #B99B70);
+}
+.chest { position: absolute; }
+.chest svg { width: 100%; height: 100%; overflow: visible; }
+.chest .lid { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 1s var(--ease); }
+.chest.open .lid { transform: translateY(-34%) rotate(-12deg); }
+.chest .glow { opacity: 0; transition: opacity 1.2s ease; }
+.chest.open .glow { opacity: 1; }
+.pet {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(30%) scale(.4);
+  transition: opacity .8s ease, transform 1s var(--ease);
+  touch-action: none;
+}
+.pet.show { opacity: 1; transform: none; }
+.sand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  touch-action: none;
+  transition: opacity 1.4s ease;
+}
+.sand.gone { opacity: 0; pointer-events: none; }
+.sparkle { position: absolute; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+.sparkle svg { width: 100%; height: 100%; }
+.sparkle.show { animation: shimmerStar 3.2s ease-in-out infinite; }
+@keyframes shimmerStar { 0%, 100% { opacity: .15; transform: scale(.85); } 50% { opacity: .9; transform: scale(1); } }
+
+/* ---------- Tierpuzzle ---------- */
+.pz-frame {
+  position: absolute;
+  border-radius: 18px;
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 2px var(--sand);
+  overflow: hidden;
+}
+.pz-ghost { position: absolute; inset: 0; opacity: .2; filter: grayscale(.5); }
+.pz-cell { position: absolute; box-shadow: inset 0 0 0 1px var(--sand-deep); }
+.pz-cell.hint { animation: shimmerCard 3.2s ease-in-out infinite; }
+.pz-piece { overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+.pz-piece.placed { border-radius: 0; box-shadow: none; }
+.pz-piece.hidden { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.pz-img { position: absolute; }
+.pz-img svg { width: 100%; height: 100%; display: block; }
+.pz-full {
+  position: absolute;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .7s ease;
+  z-index: 6;
+}
+.pz-full.show { opacity: 1; pointer-events: auto; animation: settle 1.8s ease-out; }
+
+/* ---------- Ballons ---------- */
+.sky {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  overflow: hidden;
+  background: linear-gradient(#E3EAEB, var(--cream));
+}
+.balloon { position: absolute; left: 0; top: 0; touch-action: none; will-change: transform; }
+.balloon svg { width: 100%; height: 100%; overflow: visible; }
+.balloon .body { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .25s ease-out, opacity .25s ease-out; }
+.balloon .burst { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.balloon.pop .body { transform: scale(1.3); opacity: 0; }
+.balloon.pop .string { opacity: 0; transition: opacity .2s; }
+.balloon.pop .burst { animation: burst .45s ease-out forwards; }
+@keyframes burst { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.15); } }
+.balloon.wobble svg { animation: wobble .6s ease-in-out; }
+@keyframes wobble { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 70% { transform: rotate(7deg); } }
+.balloon.hint svg { animation: shimmer 3.2s ease-in-out infinite; }
+.balloon.away { opacity: 0; transition: opacity 1.6s ease; }
 
 /* ---------- Pause ---------- */
 #screen-pause {

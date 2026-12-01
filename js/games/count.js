@@ -120,7 +120,7 @@
     let done = false;
     const cards = options.map(v => {
       const el = h('button', { class: 'card', 'aria-label': String(v) });
-      el.addEventListener('click', () => {
+      App.util.onTap(el, () => {
         if (done || !ctx.alive) return;
         if (v === n) {
           done = true;

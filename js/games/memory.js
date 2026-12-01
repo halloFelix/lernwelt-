@@ -20,7 +20,7 @@
         `<div class="in"><div class="face back"></div><div class="face front"><svg class="pic" viewBox="0 0 100 100">${App.pics[id].d}</svg></div></div>`);
       board.appendChild(el);
       const c = { id, el, open: false, matched: false };
-      el.addEventListener('click', () => flip(c));
+      App.util.onTap(el, () => flip(c));
       return c;
     });
 

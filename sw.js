@@ -1,5 +1,5 @@
 /* Offline-Cache. Bei jeder Änderung an der App die Versionsnummer erhöhen. */
-const CACHE = 'lernwelt-v3';
+const CACHE = 'lernwelt-v4';
 const FILES = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ const FILES = [
   'manifest.webmanifest',
   'js/app.js',
   'js/lib.js',
+  'js/animals.js',
   'js/games/shapes.js',
   'js/games/colors.js',
   'js/games/count.js',
@@ -16,6 +17,9 @@ const FILES = [
   'js/games/memory.js',
   'js/games/pattern.js',
   'js/games/shopping.js',
+  'js/games/treasure.js',
+  'js/games/puzzle.js',
+  'js/games/balloons.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

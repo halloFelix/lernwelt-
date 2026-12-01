@@ -39,7 +39,7 @@
     let errors = 0, done = false;
     const sides = [a, b].map((n, i) => {
       const el = h('button', { class: 'card side', 'aria-label': String(n) });
-      el.addEventListener('click', () => {
+      App.util.onTap(el, () => {
         if (done || !ctx.alive) return;
         if (i === target) {
           done = true;

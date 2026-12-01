@@ -53,7 +53,7 @@
     let errors = 0, done = false;
     const cards = choices.map(id => {
       const el = h('button', { class: 'card', 'aria-label': App.pics[id].name }, `<svg class="pic" viewBox="0 0 100 100">${App.pics[id].d}</svg>`);
-      el.addEventListener('click', () => {
+      App.util.onTap(el, () => {
         if (done || !ctx.alive) return;
         if (id === answer) {
           done = true;

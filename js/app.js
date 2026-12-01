@@ -9,6 +9,7 @@ const App = (() => {
     { id: 'zahlen', name: 'Zahlen & Mengen' },
     { id: 'laute',  name: 'Buchstaben & Laute' },
     { id: 'logik',  name: 'Gedächtnis & Logik' },
+    { id: 'spass',  name: 'Spiel & Spaß' },
   ];
 
   // Alle 8 Spiele (Reihenfolge = Reihenfolge der Kacheln). Umsetzung registriert sich per App.register().
@@ -22,6 +23,9 @@ const App = (() => {
     { id: 'memory',  area: 'logik',  name: 'Memory' },
     { id: 'pattern', area: 'logik',  name: 'Muster fortsetzen' },
     { id: 'shopping', area: 'logik', name: 'Einkaufen' },
+    { id: 'treasure', area: 'spass', name: 'Schatzsuche' },
+    { id: 'puzzle',   area: 'spass', name: 'Tierpuzzle' },
+    { id: 'balloons', area: 'spass', name: 'Ballons' },
   ];
   const impl = {};
 
@@ -37,7 +41,8 @@ const App = (() => {
       enabled: Object.fromEntries(GAMES.map(g => [g.id, true])),
       limitMin: 15,
       speech: true,
-      rate: 0.85,
+      rate: 0.95,
+      v: 2,
       voiceURI: '',
       adaptive: true,
       startLevel: Object.fromEntries(AREAS.map(a => [a.id, 1])),
@@ -54,6 +59,8 @@ const App = (() => {
     const d = JSON.parse(JSON.stringify(DEFAULTS));
     if (raw && typeof raw === 'object') {
       Object.assign(d.settings, raw.settings || {});
+      // Umstellung auf das neue, natürlichere Standard-Sprechtempo
+      if (!(raw.settings || {}).v) { if (d.settings.rate === 0.85) d.settings.rate = 0.95; d.settings.v = 2; }
       d.settings.enabled = Object.assign({}, DEFAULTS.settings.enabled, (raw.settings || {}).enabled);
       d.settings.startLevel = Object.assign({}, DEFAULTS.settings.startLevel, (raw.settings || {}).startLevel);
       d.progress = raw.progress || {};
@@ -85,28 +92,62 @@ const App = (() => {
     if (html != null) el.innerHTML = html;
     return el;
   }
+  /* Zuverlässiges Antippen für Kinderhände:
+     löst beim Loslassen aus, auch wenn der Finger etwas verrutscht (Safari wertet das sonst nicht als Klick). */
+  function onTap(el, fn) {
+    let id = null;
+    const clear = () => { id = null; el.classList.remove('pressed'); };
+    el.addEventListener('pointerdown', e => {
+      if (e.button > 0 || id !== null) return;
+      id = e.pointerId;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+      el.classList.add('pressed');
+    });
+    el.addEventListener('pointerup', e => {
+      if (e.pointerId !== id) return;
+      clear();
+      const r = el.getBoundingClientRect(), pad = 30;
+      if (e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad) fn(e);
+    });
+    el.addEventListener('pointercancel', clear);
+    el.addEventListener('lostpointercapture', clear);
+    // Tastatur/Bedienungshilfen (kein Zeiger): normaler Klick
+    el.addEventListener('click', e => { if (e.detail === 0) fn(e); });
+  }
   const svg = (inner, vb = '0 0 100 100') => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
 
   /* ---------------- Sprache ---------------- */
   const Speech = {
     voice: null,
     unlocked: false,
+    current: null,             // Referenz halten – sonst bricht Safari Ansagen manchmal ab
     last: Promise.resolve(),
     available: () => 'speechSynthesis' in window,
     germanVoices() {
       if (!this.available()) return [];
-      return speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
+      return speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang))
+        .sort((a, b) => this.score(b) - this.score(a));
+    },
+    // Bewertet, wie natürlich eine Stimme klingt (Premium/Erweitert/„Natural“ zuerst, Spaßstimmen nie)
+    score(v) {
+      const s = (v.name + ' ' + v.voiceURI).toLowerCase();
+      if (/eloquence|grandma|grandpa|rocko|shelley|sandy|reed|eddy|\bflo\b|albert|bahh|bells|boing|bubbles|cellos|wobble|whisper|zarvox|jester|organ|superstar|trinoids|\bfred\b|junior|kathy|ralph|bad news|good news/.test(s)) return -100;
+      let sc = 0;
+      if (/premium/.test(s)) sc += 40;
+      if (/enhanced|erweitert|verbessert|natural|neural|online/.test(s)) sc += 30;
+      if (/anna|petra|helena|marlene|katja|vicki|seraphina|amala|google deutsch/.test(s)) sc += 10;
+      if (/de[-_]de/i.test(v.lang)) sc += 5;
+      if (v.localService) sc += 2;
+      return sc;
+    },
+    quality(v) {
+      const sc = this.score(v);
+      return sc >= 40 ? 'sehr natürlich' : sc >= 30 ? 'natürlich' : 'einfach';
     },
     pickVoice() {
       const vs = this.germanVoices();
       if (!vs.length) { this.voice = null; return; }
-      const chosen = vs.find(v => v.voiceURI === S.settings.voiceURI);
-      if (chosen) { this.voice = chosen; return; }
-      const preferred = ['Anna', 'Helena', 'Petra', 'Marlene', 'Vicki'];
-      const de = vs.filter(v => /de[-_]DE/i.test(v.lang));
-      const pool = de.length ? de : vs;
-      this.voice = preferred.map(n => pool.find(v => v.name.includes(n) && !/eloquence|novelty/i.test(v.voiceURI))).find(Boolean)
-        || pool.find(v => v.localService) || pool[0];
+      this.voice = vs.find(v => v.voiceURI === S.settings.voiceURI) || vs[0];
     },
     init() {
       if (!this.available()) return;
@@ -129,33 +170,38 @@ const App = (() => {
         this.last = Promise.resolve();
         return this.last;
       }
+      if (!this.voice) this.pickVoice();
       const rate = S.settings.rate;
+      // Kleine Textglättung für einen flüssigeren Satzfluss
+      const clean = text.replace(/\s+/g, ' ').replace(/ …/g, '…').trim();
       this.last = new Promise(resolve => {
         let done = false;
         const fin = () => { if (!done) { done = true; resolve(); } };
         const go = () => {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'de-DE';
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = (this.voice && this.voice.lang) || 'de-DE';
           if (this.voice) u.voice = this.voice;
           u.rate = rate;
-          u.pitch = 0.95;
+          u.pitch = 1.02;
           u.volume = 1;
           u.onend = fin;
           u.onerror = fin;
+          this.current = u;
+          if (speechSynthesis.paused) speechSynthesis.resume();
           speechSynthesis.speak(u);
         };
         // Sicherheitsnetz, falls onend nicht kommt
-        setTimeout(fin, 900 + text.length * 95 / rate);
+        setTimeout(fin, 1200 + clean.length * 85 / rate);
         if (speechSynthesis.speaking || speechSynthesis.pending) {
           speechSynthesis.cancel();
-          setTimeout(go, 60);
+          setTimeout(go, 40);
         } else go();
       });
       return this.last;
     },
   };
 
-  const PRAISE = ['Schön.', 'Genau.', 'Prima.', 'Gut gemacht.', 'Richtig.', 'Sehr gut.', 'Toll.'];
+  const PRAISE = ['Schön!', 'Genau!', 'Prima!', 'Super gemacht!', 'Richtig!', 'Sehr gut!', 'Toll!', 'Klasse!'];
   let lastPraise = '';
   function praise() {
     const p = pick(PRAISE.filter(x => x !== lastPraise));
@@ -196,11 +242,11 @@ const App = (() => {
     const tiles = $('tiles');
     tiles.innerHTML = '';
     const list = GAMES.filter(g => impl[g.id] && S.settings.enabled[g.id]);
-    const cols = Math.max(1, list.length <= 4 ? list.length : Math.ceil(list.length / 2));
+    const cols = Math.max(1, list.length <= 4 ? list.length : list.length <= 10 ? Math.ceil(list.length / 2) : 4);
     const rows = Math.ceil(list.length / cols);
     tiles.style.setProperty('--cols', cols);
     // Kachelgröße so wählen, dass alles ohne Scrollen auf den Bildschirm passt
-    tiles.style.setProperty('--tile', `min(${(86 / (cols + (cols - 1) * 0.16)).toFixed(2)}vw, ${(rows > 1 ? 36 : 44)}vh, 280px)`);
+    tiles.style.setProperty('--tile', `min(${(86 / (cols + (cols - 1) * 0.16)).toFixed(2)}vw, ${rows > 2 ? 25 : rows > 1 ? 36 : 44}vh, 280px)`);
     if (!list.length) {
       tiles.style.setProperty('--cols', 1);
       tiles.appendChild(h('p', { class: 'empty-note' }, 'Keine Spiele aktiv.<br>Bitte im Elternbereich einschalten.'));
@@ -208,7 +254,7 @@ const App = (() => {
     }
     list.forEach(g => {
       const b = h('button', { class: 'tile', 'aria-label': g.name }, impl[g.id].icon);
-      b.addEventListener('click', () => startGame(g.id));
+      onTap(b, () => startGame(g.id));
       tiles.appendChild(b);
     });
   }
@@ -462,15 +508,16 @@ const App = (() => {
     const sel = h('select');
     sel.appendChild(h('option', { value: '' }, 'Automatisch'));
     Speech.germanVoices().forEach(v => {
-      const o = h('option', { value: v.voiceURI }, `${v.name} (${v.lang})`);
+      const o = h('option', { value: v.voiceURI }, `${v.name} · ${Speech.quality(v)}`);
       if (v.voiceURI === st.voiceURI) o.selected = true;
       sel.appendChild(o);
     });
-    sel.addEventListener('change', () => { st.voiceURI = sel.value; save(); Speech.pickVoice(); Speech.speak('Schön. Genau so.', true); });
+    sel.addEventListener('change', () => { st.voiceURI = sel.value; save(); Speech.pickVoice(); Speech.speak('Hallo! So klinge ich. Schön, dass du da bist.', true); });
     ss.appendChild(row('Stimme', sel, Speech.germanVoices().length ? '' : 'Keine deutsche Stimme gefunden'));
     const test = h('button', { class: 'text-btn' }, 'Probe hören');
-    test.addEventListener('click', () => Speech.speak('Finde den Kreis.', true));
+    test.addEventListener('click', () => Speech.speak('Hallo! Wir gehen einkaufen. Wir brauchen Äpfel, Brot und Milch.', true));
     ss.appendChild(row('Ansage testen', test));
+    ss.appendChild(h('p', { class: 'p-note' }, 'Am natürlichsten klingen die „Premium“- oder „Erweitert“-Stimmen. Auf dem iPad laden: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → z. B. „Anna (Premium)“. Danach die App neu öffnen und die Stimme hier auswählen.'));
     P.appendChild(ss);
 
     // Schwierigkeit
@@ -521,12 +568,7 @@ const App = (() => {
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('dblclick', e => e.preventDefault());
     document.addEventListener('selectstart', e => e.preventDefault());
-    let lastTouch = 0;
-    document.addEventListener('touchend', e => {
-      const now = Date.now();
-      if (now - lastTouch < 300 && !inScroll(e.target)) e.preventDefault(); // Doppeltipp-Zoom verhindern
-      lastTouch = now;
-    }, { passive: false });
+    // Doppeltipp-Zoom verhindert CSS (touch-action) – keine touchend-Sperre mehr, die schnelle Tipper verschluckt
     document.addEventListener('pointerdown', () => Speech.unlock(), { capture: true });
   }
 
@@ -538,8 +580,8 @@ const App = (() => {
     lockGestures();
     setupParentKey();
     setupGate();
-    $('btn-home').addEventListener('click', goHome);
-    $('btn-repeat').addEventListener('click', () => { if (prompt) Speech.speak(prompt); });
+    onTap($('btn-home'), goHome);
+    onTap($('btn-repeat'), () => { if (prompt) Speech.speak(prompt); });
     window.addEventListener('resize', () => { if (resizeFn) resizeFn(); });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
@@ -559,7 +601,7 @@ const App = (() => {
 
   return {
     register(id, game) { impl[id] = game; },
-    util: { wait, rand, pick, shuffle, h, svg },
+    util: { wait, rand, pick, shuffle, h, svg, onTap },
     colors: {
       terra: '#C2805F', sage: '#9DAE94', ochre: '#D2AE6A', stone: '#8FA1A6', rose: '#B9958A',
       grey: '#A39A90', greyDeep: '#6E655C', sand: '#E8DCC8', sandDeep: '#DCCDB4', cream: '#F5EFE4',

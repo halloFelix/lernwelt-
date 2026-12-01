@@ -6,6 +6,7 @@ Ruhige, reizarme Lern-App für das iPad (Querformat). Funktioniert offline, ohne
 - **Formen & Farben:** Formen einsetzen · Nach Farben sortieren
 - **Zahlen & Mengen:** Zählen · Wo sind mehr?
 - **Buchstaben & Laute:** Anlaute erkennen · Buchstaben nachfahren
+- **Spiel & Spaß:** Schatzsuche (Sand wegwischen, in der Kiste wartet ein Tier mit einer lustigen Aktion) · Tierpuzzle · Ballons (Stufe 1 alle, dann nach Farbe, Form, Zahl, Buchstabe)
 - **Gedächtnis & Logik:** Memory · Muster fortsetzen · Einkaufen (Einkaufsliste mit 3–6 Dingen merken, dann die richtigen Dinge aus einem vollen Regal in den Wagen ziehen; der Zettel unten rechts zeigt die Liste nochmal)
 
 Jedes Spiel hat 5 Stufen und passt sich automatisch an: Nach 3 fehlerfreien Runden in Folge geht es eine Stufe höher, bei Mühe wieder eine tiefer.
@@ -22,6 +23,11 @@ Jedes Spiel hat 5 Stufen und passt sich automatisch an: Nach 3 fehlerfreien Rund
 2. Auf das Teilen-Symbol (Quadrat mit Pfeil) tippen und **„Zum Home-Bildschirm"** wählen.
 3. Die App über das neue Symbol starten: Sie läuft im Vollbild ohne Browserleiste und auch offline.
 4. Tipp: Mit „Geführter Zugriff" (Einstellungen → Bedienungshilfen) bleibt Ihr Kind in der App.
+
+## Stimme
+Am natürlichsten klingen die „Premium“- oder „Erweitert“-Stimmen. Auf dem iPad laden:
+Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → z. B. „Anna (Premium)“.
+Die App wählt danach automatisch die beste deutsche Stimme; im Elternbereich lässt sie sich auch selbst auswählen.
 
 ## Elternbereich
 Das unauffällige Symbol unten rechts **3 Sekunden gedrückt halten** und die Rechenaufgabe lösen.

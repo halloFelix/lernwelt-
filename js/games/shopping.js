@@ -67,7 +67,7 @@
     ctx.onResize(layoutNote);
     ctx.prompt(`Wir gehen einkaufen. Wir brauchen: ${listText}. Merk dir alles.`);
 
-    go.addEventListener('click', async () => {
+    App.util.onTap(go, async () => {
       if (go.disabled || !ctx.alive) return;
       go.disabled = true;
       note.classList.add('gone');
@@ -163,14 +163,14 @@
         board.appendChild(overlay);
         requestAnimationFrame(() => requestAnimationFrame(() => overlay && overlay.classList.add('show')));
         ctx.say(`Wir brauchen: ${listText}.`);
-        overlay.addEventListener('click', () => {
+        App.util.onTap(overlay, () => {
           const o = overlay;
           overlay = null;
           o.classList.remove('show');
           setTimeout(() => o.remove(), 600);
         });
       }
-      listBtn.addEventListener('click', showList);
+      App.util.onTap(listBtn, showList);
 
       function onDrop(it) {
         if (!App.inRect(it.x, it.y, cartRect, it.s * 0.25)) { drag.home(it); return; }
