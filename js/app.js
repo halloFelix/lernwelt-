@@ -27,6 +27,7 @@ const App = (() => {
     { id: 'puzzle',   area: 'spass', name: 'Tierpuzzle' },
     { id: 'balloons', area: 'spass', name: 'Ballons' },
     { id: 'paint',    area: 'spass', name: 'Malbuch' },
+    { id: 'draw',     area: 'spass', name: 'Malen' },
   ];
   const impl = {};
 
