@@ -26,6 +26,7 @@ const App = (() => {
     { id: 'treasure', area: 'spass', name: 'Schatzsuche' },
     { id: 'puzzle',   area: 'spass', name: 'Tierpuzzle' },
     { id: 'balloons', area: 'spass', name: 'Ballons' },
+    { id: 'paint',    area: 'spass', name: 'Malbuch' },
   ];
   const impl = {};
 
@@ -242,7 +243,8 @@ const App = (() => {
     const tiles = $('tiles');
     tiles.innerHTML = '';
     const list = GAMES.filter(g => impl[g.id] && S.settings.enabled[g.id]);
-    const cols = Math.max(1, list.length <= 4 ? list.length : list.length <= 10 ? Math.ceil(list.length / 2) : 4);
+    // Spalten so wählen, dass höchstens 3 Reihen entstehen – alles passt ohne Scrollen auf den Bildschirm
+    const cols = Math.max(1, list.length <= 4 ? list.length : list.length <= 10 ? Math.ceil(list.length / 2) : list.length <= 12 ? 4 : Math.ceil(list.length / 3));
     const rows = Math.ceil(list.length / cols);
     tiles.style.setProperty('--cols', cols);
     // Kachelgröße so wählen, dass alles ohne Scrollen auf den Bildschirm passt
@@ -569,6 +571,11 @@ const App = (() => {
     document.addEventListener('dblclick', e => e.preventDefault());
     document.addEventListener('selectstart', e => e.preventDefault());
     // Doppeltipp-Zoom verhindert CSS (touch-action) – keine touchend-Sperre mehr, die schnelle Tipper verschluckt
+    // Die Seite selbst darf nie verrutschen (z. B. wenn der Browser ein Element „in Sicht“ scrollt)
+    window.addEventListener('scroll', e => {
+      const t = e.target === document ? document.scrollingElement : e.target;
+      if (t && !(t.closest && t.closest('.scroll')) && (t.scrollTop || t.scrollLeft)) { t.scrollTop = 0; t.scrollLeft = 0; }
+    }, true);
     document.addEventListener('pointerdown', () => Speech.unlock(), { capture: true });
   }
 

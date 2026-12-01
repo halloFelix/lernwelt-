@@ -541,6 +541,44 @@ svg { display: block; }
 .balloon.hint svg { animation: shimmer 3.2s ease-in-out infinite; }
 .balloon.away { opacity: 0; transition: opacity 1.6s ease; }
 
+/* ---------- Malbuch ---------- */
+.pens {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(2, var(--cell));
+  grid-auto-rows: var(--cell);
+  border-radius: 24px;
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 2px var(--sand);
+}
+.pen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  touch-action: none;
+  transition: background .3s ease;
+}
+.pen svg { height: 82%; width: auto; transition: transform .35s var(--ease); filter: drop-shadow(0 2px 2px rgba(90,70,50,.15)); }
+.pen.on { background: var(--sand-deep); box-shadow: inset 0 0 0 3px #CDB592; }
+.pen.on svg { transform: translateY(-10%) scale(1.14); }
+.paper { position: absolute; }
+.paper svg { width: 100%; height: 100%; overflow: visible; }
+.coloring .rg {
+  fill: #fff;
+  stroke: #5F5850;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill .35s ease;
+}
+.coloring .bg { stroke: #D3C3A8; stroke-width: 2; }
+.coloring .ln { pointer-events: none; }
+.coloring .ln path { stroke: #5F5850; stroke-width: 3; stroke-linecap: round; }
+.coloring .ln circle, .coloring .ln rect { stroke: none; }
+.paper.admire svg { animation: settle 1.8s ease-out; }
+.done-btn { opacity: .3; transition: opacity .6s ease, transform .3s var(--ease); }
+.done-btn.ready { opacity: 1; }
+
 /* ---------- Pause ---------- */
 #screen-pause {
   display: flex;
